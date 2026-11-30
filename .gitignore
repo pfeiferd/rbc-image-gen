@@ -1,0 +1,17 @@
+# Maven (the generated images are in target, too)
+target/
+
+# Images generated outside of target
+/data/
+/test/
+
+# IDEs
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+.vscode/
+
+# macOS
+.DS_Store
