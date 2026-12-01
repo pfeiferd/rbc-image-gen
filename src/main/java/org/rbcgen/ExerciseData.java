@@ -61,14 +61,25 @@ public final class ExerciseData {
     }
 
     /**
-     * Generates one part of the data set.
+     * Generates one part of the data set. PNG files that are already in the directory are deleted
+     * first, so images of an earlier run with other parameters cannot get mixed in.
      *
      * @param directory the directory for the images
      * @param images    the number of images
      * @param seed      the seed of the random number generator
-     * @throws IOException if an image cannot be written
+     * @throws IOException if an old image cannot be deleted or an image cannot be written
      */
     static void generate(Path directory, int images, long seed) throws IOException {
+        if (Files.isDirectory(directory)) {
+            List<Path> old;
+            try (Stream<Path> stream = Files.list(directory)) {
+                old = stream.filter(file -> file.getFileName().toString().endsWith(".png"))
+                        .collect(Collectors.toList());
+            }
+            for (Path file : old) {
+                Files.delete(file);
+            }
+        }
         ImageGenerator generator = new ImageGenerator(seed);
         generator.setLineWidth(LINE_WIDTH);
         generator.setBlur(MIN_BLUR, MAX_BLUR);

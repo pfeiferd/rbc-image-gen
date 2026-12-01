@@ -124,6 +124,18 @@ class ImageGeneratorTest {
     }
 
     @Test
+    void exerciseDataReplacesOldImages(@TempDir Path dir) throws IOException {
+        Path data = dir.resolve("data");
+        Files.createDirectories(data);
+        Path stale = Files.createFile(data.resolve("O1_R0_G0_old-00000.png"));
+        ExerciseData.generate(data, 2, ExerciseData.DATA_SEED);
+        assertFalse(Files.exists(stale));
+        try (var files = Files.list(data)) {
+            assertEquals(2, files.count());
+        }
+    }
+
+    @Test
     void exerciseDataIsReproducible(@TempDir Path dir) throws IOException {
         Path a = dir.resolve("a").resolve("test");
         Path b = dir.resolve("b").resolve("test");
